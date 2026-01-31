@@ -315,7 +315,9 @@ async def create_session_from_oauth(req: SessionRequest, response: Response):
 
 @api_router.get("/auth/me")
 async def get_me(user: User = Depends(get_current_user)):
-    return user.model_dump(exclude={"password_hash"})
+    user_response = user.model_dump(exclude={"password_hash"})
+    user_response['created_at'] = user_response['created_at'].isoformat()
+    return user_response
 
 @api_router.post("/auth/logout")
 async def logout(request: Request, response: Response):
