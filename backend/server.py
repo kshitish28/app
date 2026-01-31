@@ -228,7 +228,9 @@ async def login(req: LoginRequest):
     user = User(**user_doc)
     token = create_jwt_token(user.user_id)
     
-    response = JSONResponse({"user": user.model_dump(exclude={"password_hash"}), "token": token})
+    user_response = user.model_dump(exclude={"password_hash"})
+    user_response['created_at'] = user_response['created_at'].isoformat()
+    response = JSONResponse({"user": user_response, "token": token})
     response.set_cookie(
         key="session_token",
         value=token,
