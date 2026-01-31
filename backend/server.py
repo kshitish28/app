@@ -199,7 +199,9 @@ async def signup(req: SignupRequest):
     await db.users.insert_one(user_dict)
     
     token = create_jwt_token(user_id)
-    response = JSONResponse({"user": user.model_dump(exclude={"password_hash"}), "token": token})
+    user_response = user.model_dump(exclude={"password_hash"})
+    user_response['created_at'] = user_response['created_at'].isoformat()
+    response = JSONResponse({"user": user_response, "token": token})
     response.set_cookie(
         key="session_token",
         value=token,
