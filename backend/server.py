@@ -299,7 +299,9 @@ async def create_session_from_oauth(req: SessionRequest, response: Response):
     user = User(**user_doc)
     
     # Set cookie
-    json_response = JSONResponse({"user": user.model_dump(exclude={"password_hash"})})
+    user_response = user.model_dump(exclude={"password_hash"})
+    user_response['created_at'] = user_response['created_at'].isoformat()
+    json_response = JSONResponse({"user": user_response})
     json_response.set_cookie(
         key="session_token",
         value=session_token,
