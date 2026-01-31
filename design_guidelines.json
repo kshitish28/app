@@ -1,0 +1,170 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "QuizBot",
+      "persona": "E1: The Anti-AI Designer",
+      "tone": "Professional, Credible, Focused, Efficient",
+      "archetype": "Swiss & High-Contrast (Authority, Clarity) mixed with Performance Pro (Competition)",
+      "theme_strategy": "Light Mode Primary (Clean, Academic focus) with Dark Mode option for late-night study sessions."
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-6xl font-bold tracking-tight leading-none",
+        "h2": "text-3xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-semibold",
+        "body_large": "text-lg md:text-xl leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-sm text-muted-foreground uppercase tracking-wider"
+      },
+      "rules": [
+        "Headings must use Manrope. Do not use Inter for headings.",
+        "Use tight tracking (tracking-tight) for all headings larger than 24px.",
+        "Use relaxed leading (leading-relaxed) for body text to improve readability.",
+        "Labels and overlines must be uppercase with wide tracking."
+      ]
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#4F46E5",
+          "foreground": "#FFFFFF",
+          "hover": "#4338CA",
+          "active": "#3730A3"
+        },
+        "secondary": {
+          "DEFAULT": "#F3F4F6",
+          "foreground": "#1F2937"
+        },
+        "accent": {
+          "DEFAULT": "#10B981",
+          "foreground": "#FFFFFF"
+        },
+        "background": {
+          "light": "#FFFFFF",
+          "dark": "#09090B",
+          "subtle": "#F9FAFB"
+        },
+        "surface": {
+          "light": "#FFFFFF",
+          "dark": "#18181B",
+          "glass": "rgba(255, 255, 255, 0.7)"
+        },
+        "border": {
+          "light": "#E5E7EB",
+          "dark": "#27272A"
+        },
+        "text": {
+          "primary": "#111827",
+          "secondary": "#4B5563",
+          "muted": "#9CA3AF"
+        }
+      },
+      "gradients": {
+        "hero": "bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-950/20 dark:to-background",
+        "primary_btn": "bg-indigo-600 hover:bg-indigo-700",
+        "glass": "backdrop-blur-xl bg-white/70 dark:bg-black/60 border border-white/20 shadow-sm"
+      },
+      "rules": [
+        "Never use pure black (#000000). Use #09090B or #111827.",
+        "Primary color (#4F46E5) is for CTAs and active states only. Do not overuse.",
+        "Ensure text contrast ratio is at least 4.5:1 against background.",
+        "Use 'surface.subtle' for dashboard backgrounds to differentiate from white cards."
+      ]
+    },
+    "spacing": {
+      "scale": [
+        "p-1", "p-2", "p-4", "p-6", "p-8", "p-12", "p-16", "p-24", "p-32"
+      ],
+      "layout_rules": [
+        "Use generous padding (p-8 or p-12) for section containers.",
+        "Dashboard cards must have p-6 internal padding.",
+        "Gap between grid items should be gap-6 or gap-8.",
+        "Mobile-first: Start with grid-cols-1 and expand to md:grid-cols-3 or lg:grid-cols-4."
+      ]
+    },
+    "components": {
+      "buttons": {
+        "primary": "rounded-full px-8 py-3 font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/20",
+        "secondary": "rounded-full px-8 py-3 font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-all",
+        "ghost": "rounded-md px-4 py-2 hover:bg-accent hover:text-accent-foreground"
+      },
+      "cards": {
+        "dashboard": "bg-card text-card-foreground rounded-xl border shadow-sm hover:shadow-md transition-shadow duration-200",
+        "feature": "bg-white/50 backdrop-blur-sm border border-white/20 rounded-2xl p-8 hover:bg-white/80 transition-colors"
+      },
+      "inputs": {
+        "default": "flex h-12 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+      },
+      "navigation": {
+        "sidebar": "h-screen w-64 border-r bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+        "header": "sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+      }
+    },
+    "visual_enhancers": {
+      "glassmorphism": "backdrop-blur-xl bg-white/70 dark:bg-black/60 border border-white/20 shadow-sm",
+      "shadows": {
+        "soft": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+        "glow": "shadow-[0_0_15px_rgba(79,70,229,0.3)]"
+      },
+      "borders": "border border-border/50",
+      "radius": "rounded-xl"
+    },
+    "motion": {
+      "transitions": "transition-all duration-300 ease-out",
+      "hover": "hover:-translate-y-1 hover:shadow-lg",
+      "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+      "rules": [
+        "Use 'framer-motion' for complex sequences (e.g., quiz question transitions).",
+        "Use CSS transitions for simple hover states.",
+        "Respect 'prefers-reduced-motion'."
+      ]
+    },
+    "assets": {
+      "icons": "lucide-react",
+      "images": {
+        "hero_student": {
+          "url": "https://images.unsplash.com/photo-1767102060241-130cb9260718?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwxfHxmb2N1c2VkJTIwc3R1ZGVudCUyMHN0dWR5aW5nJTIwbGFwdG9wJTIwbW9kZXJuJTIwbGlicmFyeXxlbnwwfHx8fDE3Njk4MzM4MTF8MA&ixlib=rb-4.1.0&q=85",
+          "alt": "Focused student studying in a modern library",
+          "category": "hero"
+        },
+        "team_meeting": {
+          "url": "https://images.unsplash.com/photo-1630673489068-d329fa4e2767?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwb2ZmaWNlJTIwdGVhbSUyMG1lZXRpbmclMjB3aGl0ZWJvYXJkfGVufDB8fHx8MTc2OTgzMzgxNXww&ixlib=rb-4.1.0&q=85",
+          "alt": "Modern team meeting in office",
+          "category": "about"
+        }
+      }
+    }
+  },
+  "implementation_guide": {
+    "pages": {
+      "landing": {
+        "layout": "Tetris Grid (Mode A)",
+        "sections": ["Hero", "Features", "How It Works", "Pricing", "Testimonials", "CTA"],
+        "components": ["Navbar", "Footer", "FeatureCard", "PricingCard"]
+      },
+      "dashboard": {
+        "layout": "Sidebar Layout with Bento Grid Content",
+        "sections": ["Overview", "My Quizzes", "Create Quiz", "Analytics", "Settings"],
+        "components": ["Sidebar", "TopNav", "StatCard", "QuizList", "ActivityFeed"]
+      },
+      "quiz_taking": {
+        "layout": "Focused Single Column",
+        "components": ["ProgressBar", "QuestionCard", "Timer", "NavigationControls"]
+      }
+    },
+    "universal_guidelines": [
+      "Do not use generic centered layouts. Use asymmetry.",
+      "Use 2-3x more spacing than typical designs.",
+      "Every interaction needs micro-animations.",
+      "Use 'sonner' for toasts.",
+      "All interactive elements must have data-testid attributes.",
+      "Do not use 'transition: all'. Specify properties.",
+      "Use named exports for components, default exports for pages."
+    ]
+  }
+}
